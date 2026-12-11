@@ -3,7 +3,7 @@
    ही key HTML मध्ये उघडी असणेच अपेक्षित आहे (पासवर्ड नाही). key नसेल तर फॉर्म WhatsApp वर पाठवतो. */
 const W3F_KEY = 'ea75c5ca-25e2-4ed9-85ae-1f437762a0a9';
 const W3F_URL = "https://api.web3forms.com/submit";
-const APP_VER = "v3.2";
+const APP_VER = "v3.3";
 /* =====================================================================
    महाराष्ट्र प्रॉपर्टी व रोजगार सेतू — v2.7 (client-side; forms → Web3Forms email, WhatsApp fallback)
    DATA: Admin-verified entries are added by hand to these arrays.
@@ -90,6 +90,11 @@ function favBtn(id) {
 function shrBtn(hash, title) {
   return `<button type="button" class="btn btn-sm btn-shr" data-shr="${esc(hash)}" data-shrt="${esc(title)}">📤 शेअर</button>`;
 }
+function mapBtn(place) {
+  if (!place) return "";
+  const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place + ", Maharashtra");
+  return `<a class="btn btn-sm btn-map" href="${url}" target="_blank" rel="noopener">🗺️ नकाशा</a>`;
+}
 
 /* ---------- WhatsApp generic links ---------- */
 const WA_TEXTS = {
@@ -118,7 +123,7 @@ function propCard(p){
    <h3>${esc(p.title||p.type)}</h3><div class="pr">${isWant(p.mode)?"बजेट: ":""}${fmtINR(p.price)}${p.mode==="भाडे"||p.mode==="भाड्याने घेणे"?" / महिना":""} <small style="font-size:14px;color:var(--mut)">(${priceWords(p.price)})</small></div>
    <div class="meta">📍 ${esc(p.village)}, ता. ${esc(p.taluka)}, जि. ${esc(p.district)}${p.area?` · 📐 ${esc(p.area)} ${esc(p.unit||"")}`:""}</div>
    ${p.desc?`<div class="meta">${esc(p.desc)}</div>`:""}${p.rera?`<div class="meta rera">🪪 MahaRERA एजंट नोंदणी क्र.: <b>${esc(p.rera)}</b></div>`:""}<div class="meta" style="font-size:12px">ID: ${esc(p.id)}</div>
-   <div class="act"><a class="btn btn-w btn-sm" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_ICON} चौकशी करा</a>${favBtn(p.id)}${shrBtn("property?q=" + encodeURIComponent(p.id), (p.title || p.type) + " — " + p.village)}${repBtn(p.id)}</div></div></article>`;
+   <div class="act"><a class="btn btn-w btn-sm" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_ICON} चौकशी करा</a>${mapBtn([p.village,p.taluka,p.district].filter(Boolean).join(", "))}${favBtn(p.id)}${shrBtn("property?q=" + encodeURIComponent(p.id), (p.title || p.type) + " — " + p.village)}${repBtn(p.id)}</div></div></article>`;
 }
 function sevaCard(s){
   const ph=cleanPhone(s.phone);
@@ -157,7 +162,7 @@ function landCard(a){
    <h3>${esc(a.what)}</h3>${a.price?`<div class="pr">${esc(a.price)}</div>`:""}
    <div class="meta">📍 ${esc(a.place)}</div>${a.details?`<div class="meta">${esc(a.details)}</div>`:""}${a.facilities?`<div class="meta lfac">सुविधा: ${esc(a.facilities)}</div>`:""}${a.by?`<div class="meta lcon">जाहिरातदार: ${esc(a.by)}</div>`:""}${a.fbby?`<div class="meta lcon">Facebook पोस्ट: ${esc(a.fbby)}</div>`:""}
    ${a.video?`<div class="lvid" style="margin:8px 0 4px"><video controls playsinline preload="metadata" ${LAND_IMG[a.id]?`poster="${LAND_IMG[a.id]}"`:""} src="${esc(a.video)}" style="width:100%;max-height:420px;border-radius:12px;background:#000;display:block"></video></div>`:""}
-   <div class="act">${calls}${favBtn(a.id)}${shrBtn("land", a.what + " — " + a.place)}</div>
+   <div class="act">${calls}${mapBtn(a.place)}${favBtn(a.id)}${shrBtn("land", a.what + " — " + a.place)}</div>
    <div class="meta lsrc">स्रोत: ${esc(a.src||"सोशल मीडिया (Facebook ग्रुप)")}</div>
    <span class="ltag">सोशल मीडियावरून — खात्री करून व्यवहार करा</span></div></article>`;
 }
@@ -347,10 +352,12 @@ function adTitle(key,v){ const cat=W3CAT[key]?W3CAT[key](v):FORMS[key].title; re
 function photoLink(key,v){ return waLink(`नमस्कार, ${SITE} — "${adTitle(key,v)}" या ${FORMS[key].ad?"जाहिरातीचे":"नोंदणीचे"} फोटो पाठवत आहे 📷`); }
 function renderForm(key,pre){
   const S=FORMS[key]; curForm=key; const W=adWord(key), ready=w3fReady(); const back=S.back||["#register","← नोंदणी पर्याय"];
+  const hasLoc=S.fields.some(f=>f.k==="district"||f.k==="taluka"||f.k==="village");
+  const pinBox=hasLoc?`<div class="pin-box"><div class="pin-row"><label class="f" style="margin:0;flex:1">📮 पिनकोड टाकून गाव/तालुका/जिल्हा आपोआप भरा (ऐच्छिक)<input class="inp" id="pinLookup" type="text" inputmode="numeric" maxlength="6" placeholder="उदा. 412105"></label><span id="pinMsg" class="small" style="margin:0"></span></div><div class="pin-chips" id="pinChips"></div></div>`:"";
   $("#formView").innerHTML=`<a class="back" href="${back[0]}">${back[1]}</a><div class="ph ${S.cls}"><h1>${esc(S.title)}</h1><p>${esc(S.sub)}</p></div>
    <div class="note g"><b>${ADMIN_NOTE}</b> ${ready?`“${W} पाठवा” दाबल्यावर ही माहिती थेट महा सेतू Admin च्या ईमेलवर पोहोचते.`:`“WhatsApp वर पाठवा” दाबल्यावर ही माहिती तयार मेसेजच्या रूपात तुमच्या WhatsApp मध्ये उघडेल; तिथे “Send” दाबा.`}</div>
    ${S.notes.map(([c,t])=>`<div class="note ${c}">${t}</div>`).join("")}
-   <form class="box" id="theForm" novalidate data-form="${key}"><div class="fgrid">${S.fields.map(f=>fieldHTML(f,pre)).join("")}</div>
+   <form class="box" id="theForm" novalidate data-form="${key}">${pinBox}<div class="fgrid">${S.fields.map(f=>fieldHTML(f,pre)).join("")}</div>
    <label class="hp" aria-hidden="true">Bot check<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
    ${S.photos?`<div class="note p w3photo" id="photoNote"><span>📷 <b>फोटो WhatsApp वर पाठवा</b> — फॉर्ममध्ये फोटो जोडता येत नाहीत.</span><a class="btn btn-w btn-sm" id="photoLink" href="${photoLink(key,{})}" target="_blank" rel="noopener">${WA_ICON} फोटो पाठवा (+91 77750 57917)</a></div>`:""}
    <p class="w3pre" id="w3pre">🔍 ${S.ad||key==="partner"||key==="referrer"?`तुमची ${W} तपासणीसाठी महा सेतू टीमकडे जाईल; मंजुरीनंतर प्रसिद्ध होईल.`:"तुमची माहिती थेट महा सेतू टीमकडे जाईल; Admin तपासून तुम्हाला संपर्क करतील."}</p>
@@ -359,6 +366,7 @@ function renderForm(key,pre){
    <div class="w3err" id="w3err" hidden role="alert"></div>
    <div class="box" id="sentBox" hidden><h2 id="sentH">मेसेज तयार ✓</h2><p id="sentP">WhatsApp उघडले नसेल तर खालील बटण दाबा. Admin पडताळणीनंतरच नोंद यादीत दिसेल.</p><div class="preview" id="msgPreview"></div><div class="sendrow"><a class="btn btn-w" id="sentLink" href="#" target="_blank" rel="noopener">${WA_ICON} WhatsApp वर पाठवा</a><button class="btn btn-o btn-sm" type="button" id="copyMsg">मेसेज कॉपी करा</button></div></div>`;
   $("#theForm").addEventListener("submit",submitForm);
+  if(hasLoc) setupPincodeLookup($("#theForm"));
   const upd=()=>{ applyShow(key,$("#theForm")); const pl=$("#photoLink"); if(pl) pl.href=photoLink(key,formVals(key,$("#theForm"))); };
   ["input","change"].forEach(ev=>$("#theForm").addEventListener(ev,upd)); upd();
   $("#theForm").addEventListener("input",e=>{ const w=e.target.closest("[data-k]"); if(w){ w.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad")); w.classList.remove("bad"); const er=$("#e_"+w.dataset.k); if(er)er.textContent=""; }});
@@ -998,6 +1006,132 @@ function setupGrowthTools() {
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+  initWeatherBar();
+  initCalculators();
+}
+
+/* ===== v3.3: Public APIs (India Post Pincode, Open-Meteo Weather) + Land/EMI Calculators ===== */
+const DIST_ALIAS = Object.assign(
+  Object.fromEntries(Object.entries(DIST_EN).map(([mr, en]) => [en.toLowerCase(), mr])),
+  {
+    "ahmadnagar": "अहिल्यानगर (अहमदनगर)",
+    "ahmednagar": "अहिल्यानगर (अहमदनगर)",
+    "aurangabad": "छत्रपती संभाजीनगर",
+    "osmanabad": "धाराशिव",
+    "raigarh": "रायगड",
+    "raigarh(mh)": "रायगड",
+    "mumbai": "मुंबई शहर",
+    "mumbai city": "मुंबई शहर",
+    "mumbai suburban": "मुंबई उपनगर"
+  }
+);
+function setupPincodeLookup(form) {
+  const inp = $("#pinLookup", form), msg = $("#pinMsg", form), chips = $("#pinChips", form);
+  if (!inp) return;
+  let lastPin = "";
+  inp.addEventListener("input", async () => {
+    const pin = toLatin(inp.value).replace(/\D/g, "").slice(0, 6);
+    inp.value = pin;
+    if (pin.length < 6) { msg.textContent = ""; chips.innerHTML = ""; lastPin = ""; return; }
+    if (pin === lastPin) return;
+    lastPin = pin;
+    msg.textContent = "शोधत आहे…";
+    chips.innerHTML = "";
+    try {
+      const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+      const data = await res.json();
+      const rec = Array.isArray(data) && data[0];
+      const pos = rec && rec.Status === "Success" && Array.isArray(rec.PostOffice) ? rec.PostOffice : [];
+      if (!pos.length) { msg.textContent = "पिनकोड सापडला नाही"; return; }
+      const first = pos[0];
+      const mrDist = DIST_ALIAS[(first.District || "").toLowerCase()] || "";
+      if (mrDist && form.elements.district) form.elements.district.value = mrDist;
+      if (first.Block && first.Block !== "NA" && form.elements.taluka && !form.elements.taluka.value.trim()) {
+        form.elements.taluka.value = first.Block;
+      }
+      msg.textContent = `✓ ${mrDist || first.District} (${first.Block || ""})`;
+      chips.innerHTML = pos.slice(0, 8).map(p => `<button type="button" class="pin-chip" data-pin-v="${esc(p.Name)}" data-pin-b="${esc(p.Block || "")}">📍 ${esc(p.Name)}</button>`).join("");
+    } catch (e) {
+      msg.textContent = "पिनकोड सेवा उपलब्ध नाही";
+    }
+  });
+  chips.addEventListener("click", e => {
+    const b = e.target.closest("[data-pin-v]");
+    if (!b) return;
+    if (form.elements.village) form.elements.village.value = b.dataset.pinV;
+    if (b.dataset.pinB && b.dataset.pinB !== "NA" && form.elements.taluka) form.elements.taluka.value = b.dataset.pinB;
+    toast("गाव व तालुका भरले ✓");
+  });
+}
+const WMO_MR = code => {
+  if (code === 0) return ["☀️", "स्वच्छ आकाश"];
+  if (code <= 3) return ["⛅", "अंशतः ढगाळ"];
+  if (code <= 48) return ["🌫️", "धुके"];
+  if (code <= 67) return ["🌧️", "पाऊस"];
+  if (code <= 82) return ["🌦️", "पावसाच्या सरी"];
+  if (code >= 95) return ["⛈️", "वादळी पाऊस"];
+  return ["🌤️", "हवामान"];
+};
+async function loadWeather(lat, lon, label) {
+  const txt = $("#wText"), ico = $("#wIcon");
+  if (!txt || !ico) return;
+  try {
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FKolkata`);
+    const j = await res.json();
+    const c = j && j.current;
+    if (!c) throw new Error("No weather");
+    const [em, desc] = WMO_MR(Number(c.weather_code));
+    ico.textContent = em;
+    txt.innerHTML = `<b>${esc(label)}: ${Math.round(c.temperature_2m)}°C</b> · ${desc} · आर्द्रता ${c.relative_humidity_2m}% · वारा ${Math.round(c.wind_speed_10m)} km/h`;
+  } catch (e) {
+    txt.textContent = "हवामान सध्या लोड होऊ शकले नाही";
+  }
+}
+function initWeatherBar() {
+  const sel = $("#wCity"), gps = $("#wGpsBtn");
+  if (!sel) return;
+  const runSel = () => {
+    const [lat, lon, label] = sel.value.split(",");
+    loadWeather(lat, lon, label);
+  };
+  sel.addEventListener("change", runSel);
+  runSel();
+  if (gps && navigator.geolocation) {
+    gps.addEventListener("click", () => {
+      $("#wText").textContent = "तुमचे ठिकाण शोधत आहे…";
+      navigator.geolocation.getCurrentPosition(
+        pos => loadWeather(pos.coords.latitude.toFixed(4), pos.coords.longitude.toFixed(4), "तुमचे ठिकाण"),
+        () => { toast("लोकेशन परवानगी नाकारली"); runSel(); },
+        { timeout: 8000 }
+      );
+    });
+  } else if (gps) {
+    gps.hidden = true;
+  }
+}
+function initCalculators() {
+  const SQFT = { guntha: 1089, acre: 43560, sqft: 1, sqm: 10.76391, hectare: 107639.1 };
+  $$("[data-area-calc]").forEach(box => {
+    const val = box.querySelector("[data-ac-val]"), unit = box.querySelector("[data-ac-unit]"), out = box.querySelector("[data-ac-out]");
+    const upd = () => {
+      const n = Number(val.value) || 0;
+      const sf = n * (SQFT[unit.value] || 1);
+      out.innerHTML = `<b>${trimNum(sf / 1089)} गुंठे</b> · ${trimNum(sf / 43560)} एकर · <b>${Math.round(sf).toLocaleString("en-IN")} चौ.फूट</b> · ${trimNum(sf / 10.76391)} चौ.मी · ${trimNum(sf / 107639.1)} हेक्टर`;
+    };
+    val.addEventListener("input", upd); unit.addEventListener("change", upd); upd();
+  });
+  $$("[data-emi-calc]").forEach(box => {
+    const amt = box.querySelector("[data-em-amt]"), rate = box.querySelector("[data-em-rate]"), yrs = box.querySelector("[data-em-yrs]"), out = box.querySelector("[data-em-out]");
+    const upd = () => {
+      const P = Math.max(0, Number(amt.value) || 0);
+      const r = (Math.max(0, Number(rate.value) || 0) / 12) / 100;
+      const n = Math.max(1, Math.round((Number(yrs.value) || 1) * 12));
+      const emi = r > 0 ? (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : P / n;
+      const tot = emi * n, intr = Math.max(0, tot - P);
+      out.innerHTML = `मासिक हप्ता (EMI): <b>${fmtINR(emi)}</b><br>एकूण व्याज: ${fmtINR(intr)} · एकूण परतफेड: ${fmtINR(tot)}`;
+    };
+    [amt, rate, yrs].forEach(el => el.addEventListener("input", upd)); upd();
+  });
 }
 document.addEventListener("DOMContentLoaded", () => {
   setupGrowthTools();

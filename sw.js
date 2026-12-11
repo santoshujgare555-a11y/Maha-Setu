@@ -1,11 +1,11 @@
-const CACHE = "maha-setu-v3.2";
+const CACHE = "maha-setu-v3.3";
 const SHELL = [
   "./",
   "./index.html",
-  "./css/style.css?v=3.2",
-  "./js/app.js?v=3.2",
-  "./js/broker.js?v=3.2",
-  "./js/sarathi.js?v=3.2",
+  "./css/style.css?v=3.3",
+  "./js/app.js?v=3.3",
+  "./js/broker.js?v=3.3",
+  "./js/sarathi.js?v=3.3",
   "./data/listings.json",
   "./manifest.webmanifest",
   "./assets/img/icon-192.png",

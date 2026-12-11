@@ -750,6 +750,28 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .land-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#13244e,#0e1f48);border:1.5px solid rgba(247,197,72,.45);border-radius:14px;padding:12px 14px;margin:0 0 12px}
 .land-cta p{margin:0;font-size:14px;color:#EAF0FF;font-weight:600}
 .land-cta .sendrow{margin:0}
+.btn-map{background:#0b2e1b;color:#C9F5DA;border:1.5px solid #2c7a4b}
+.weather-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#0f2252,#0a173b);border:1px solid rgba(110,160,255,.35);border-radius:14px;padding:9px 12px;margin:0 0 14px;color:#EAF0FF;font-size:13.5px}
+.weather-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.weather-main b{color:var(--gold);font-size:15px}
+.weather-ctl{display:flex;align-items:center;gap:6px}
+.weather-ctl select{background:#050c22;color:#DCE6FF;border:1px solid #2c4a8c;border-radius:999px;padding:4px 10px;font-size:13px}
+.weather-ctl button{background:#13244e;color:#FFE7A3;border:1px solid #4D82FF;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.tool-box summary{cursor:pointer;font-weight:800;color:var(--gold);font-size:15.5px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.tool-box summary::-webkit-details-marker{display:none}
+.tool-box summary::after{content:"▼";font-size:12px;color:#9CBEFF}
+.tool-box[open] summary::after{content:"▲"}
+.tool-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:740px){.tool-grid{grid-template-columns:1fr 1fr}}
+.tool-card{background:#050c22;border:1px solid #233766;border-radius:12px;padding:12px}
+.tool-card h3{font-size:15px;color:#FFE7A3;margin:0 0 8px}
+.calc-res{margin-top:8px;padding:8px 10px;border-radius:10px;background:#0e1f48;border:1px solid #2c4a8c;color:#DCE6FF;font-size:13.5px;line-height:1.5}
+.calc-res b{color:var(--gold)}
+.pin-box{background:#0a1736;border:1px dashed #4D82FF;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.pin-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pin-row input{max-width:150px}
+.pin-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pin-chip{background:#13244e;color:#FFE7A3;border:1px solid #4D82FF;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
 
 /* ===== v1.5 Broker Plan (merged from GitHub) ===== */
 .bk-tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
