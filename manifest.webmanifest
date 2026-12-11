@@ -1,0 +1,33 @@
+{
+  "name": "महा सेतू — महाराष्ट्र प्रॉपर्टी व रोजगार सेतू",
+  "short_name": "महा सेतू",
+  "description": "सहकार्यातून समृद्धीकडे — प्रॉपर्टी, रोजगार आणि व्यावसायिक सेवांसाठी मोफत मराठी व्यासपीठ",
+  "lang": "mr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#4B1F8C",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
