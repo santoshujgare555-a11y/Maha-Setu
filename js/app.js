@@ -3,7 +3,7 @@
    ही key HTML मध्ये उघडी असणेच अपेक्षित आहे (पासवर्ड नाही). key नसेल तर फॉर्म WhatsApp वर पाठवतो. */
 const W3F_KEY = 'ea75c5ca-25e2-4ed9-85ae-1f437762a0a9';
 const W3F_URL = "https://api.web3forms.com/submit";
-const APP_VER = "v3.1";
+const APP_VER = "v3.2";
 /* =====================================================================
    महाराष्ट्र प्रॉपर्टी व रोजगार सेतू — v2.7 (client-side; forms → Web3Forms email, WhatsApp fallback)
    DATA: Admin-verified entries are added by hand to these arrays.

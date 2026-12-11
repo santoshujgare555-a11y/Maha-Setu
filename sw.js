@@ -1,11 +1,11 @@
-const CACHE = "maha-setu-v3.1";
+const CACHE = "maha-setu-v3.2";
 const SHELL = [
   "./",
   "./index.html",
-  "./css/style.css",
-  "./js/app.js",
-  "./js/broker.js",
-  "./js/sarathi.js",
+  "./css/style.css?v=3.2",
+  "./js/app.js?v=3.2",
+  "./js/broker.js?v=3.2",
+  "./js/sarathi.js?v=3.2",
   "./data/listings.json",
   "./manifest.webmanifest",
   "./assets/img/icon-192.png",
@@ -30,19 +30,22 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // Network-first for JSON listings so fresh ads always show when online
-  if (url.pathname.endsWith("listings.json")) {
+  // Network-first for HTML, CSS, JS, and JSON so UI/ads updates appear immediately when online
+  const p = url.pathname;
+  if (p.endsWith("/") || p.endsWith(".html") || p.endsWith(".css") || p.endsWith(".js") || p.endsWith("listings.json")) {
     e.respondWith(
       fetch(e.request).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
         return res;
       }).catch(() => caches.match(e.request))
     );
     return;
   }
 
-  // Stale-while-revalidate for static shell & assets
+  // Stale-while-revalidate for images and media assets
   e.respondWith(
     caches.match(e.request).then(cached => {
       const fresh = fetch(e.request).then(res => {
