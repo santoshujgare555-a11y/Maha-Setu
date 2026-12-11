@@ -734,3 +734,30 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .admin-pub{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .admin-pub textarea{min-height:140px;font-family:monospace;font-size:12.5px}
 .draft-badge{display:inline-block;background:#E0F2FE;color:#0369A1;border:1px solid #BAE6FD;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;margin-left:6px}
+
+/* ===== v1.5 Broker Plan (merged from GitHub) ===== */
+.bk-tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.bk-tab{flex:0 0 auto;border:1px solid var(--line,#2a3a6a);background:transparent;color:inherit;padding:8px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
+.bk-tab.on{background:var(--acc,#f0b429);color:#0a1230;border-color:transparent;font-weight:700}
+.bk-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.bk-plans{grid-template-columns:1fr}}
+.bk-plan ul{margin:6px 0 8px 18px}
+.bk-soon{display:block;font-size:12px;opacity:.8}
+.bkcard{display:flex;gap:10px;border:1px solid var(--line,#2a3a6a);border-radius:14px;padding:10px;margin:10px 0}
+.bkimg{width:96px;height:96px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.bknop{display:flex;align-items:center;justify-content:center;font-size:34px;background:rgba(255,255,255,.06)}
+.bkbody{min-width:0;flex:1}
+.bkbody h3{margin:0 0 4px;font-size:16px}
+.bkprice{margin:0;font-weight:700}
+.bkmeta{font-size:13px;opacity:.85;margin:2px 0}
+.bkdesc{font-size:14px;margin:4px 0}
+.bkbadge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0}
+.bkbadge.ok{background:rgba(30,158,74,.2);color:#7ee29a}
+.bkbadge.warn{background:rgba(240,180,41,.18);color:#f0b429}
+.bkact{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.bkw{background:#25d366;color:#06360f}
+.bkrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line,#2a3a6a);font-size:14px;flex-wrap:wrap}
+.bk-pane[hidden],#bkReraWrap[hidden],#bkPostLogin[hidden],#bkPostForm[hidden],#bkAdmin[hidden]{display:none!important}
+
+
+#splash .sp-dw{font-family:"Baloo 2","Mukta",sans-serif;font-weight:700;font-size:clamp(15px,4.4vw,18px);line-height:1.3;margin:4px 0 0;color:#FFE7A3;text-shadow:0 0 12px rgba(255,215,90,.85),0 0 26px rgba(255,190,40,.35),0 2px 6px rgba(0,0,0,.6)}

@@ -56,7 +56,7 @@ function fillSelect(sel){ const list=LISTS[sel.dataset.opts]||[]; const all=sel.
 const REF_STORE_KEY = "mahaSetuRef";
 const SAVED_STORE_KEY = "mahaSetuSaved";
 const DRAFTS_STORE_KEY = "mahaSetuDrafts";
-const SITE_URL = (() => { try { return location.origin + location.pathname.replace(/index\.html$/, ""); } catch(e) { return "https://mahasetu.in/"; } })();
+const SITE_URL = (() => { try { return location.origin + location.pathname.replace(/index\.html$/, ""); } catch(e) { return "https://santoshujgare555-a11y.github.io/Maha-Setu/"; } })();
 const REF = (() => {
   try {
     const r = (new URLSearchParams(location.search).get("ref") || "").replace(/[^\w\-]/g, "").slice(0, 30);
@@ -587,7 +587,7 @@ function renderTeam(){ $$("[data-team]").forEach(el=>el.innerHTML=teamHTML()); }
 
 /* ---------- router ---------- */
 function parseHash(){ const h=decodeURIComponent(location.hash.slice(1)||"home"); const [name,qs]=h.split("?"); const params=Object.fromEntries(new URLSearchParams(qs||"")); return {name:name||"home",params}; }
-const VIEWS=["home","property","land","find","jobs","seva","register","account","rules","ai","admin","team","guide"];
+const VIEWS=["home","property","land","find","jobs","seva","register","account","rules","ai","admin","team","guide","broker"];
 function route(){
   const {name,params}=parseHash(); let view=name;
   if(FORMS[name]){ view="form"; renderForm(name,params); }
@@ -888,7 +888,7 @@ function syncPromoLinks() {
   ["promo1","promo2","promo3","promo4"].forEach(id => {
     const ta = document.getElementById(id);
     if (!ta) return;
-    ta.value = ta.value.replace(/https:\/\/mahasetu\.in\//g, cleanUrl);
+    ta.value = ta.value.replace(/https:\/\/santoshujgare555-a11y\.github\.io\/Maha-Setu\//g, cleanUrl);
     const btn = document.querySelector(`[data-promo="${id.replace("promo","")}"]`);
     if (btn) btn.href = "https://wa.me/?text=" + encodeURIComponent(ta.value);
   });

@@ -4,6 +4,7 @@ const SHELL = [
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/broker.js",
   "./js/sarathi.js",
   "./data/listings.json",
   "./manifest.webmanifest",

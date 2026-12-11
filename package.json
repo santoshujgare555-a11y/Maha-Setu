@@ -6,6 +6,6 @@
   "description": "महाराष्ट्र प्रॉपर्टी, रोजगार व व्यावसायिक सेवा — महा सेतू",
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check js/app.js && node --check js/sarathi.js && node --check sw.js && node --check server.mjs && node -e \"JSON.parse(require('fs').readFileSync('data/listings.json','utf8')); JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('All JSON & JS checks passed');\""
+    "check": "node --check js/app.js && node --check js/broker.js && node --check js/sarathi.js && node --check sw.js && node --check server.mjs && node -e \"JSON.parse(require('fs').readFileSync('data/listings.json','utf8')); JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('All JSON & JS checks passed');\""
   }
 }
