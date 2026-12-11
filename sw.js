@@ -1,4 +1,4 @@
-const CACHE = "maha-setu-v3.0";
+const CACHE = "maha-setu-v3.1";
 const SHELL = [
   "./",
   "./index.html",
