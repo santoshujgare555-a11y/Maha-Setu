@@ -4250,5 +4250,40 @@ function openOv(){
  if(c.upi&&c.upi.indexOf('@')>0)show(c.upi,c.name);
 }
 })();
+</script><script>
+/* fo-voice-jama */
+(function(){
+if(!('speechSynthesis' in window))return;
+var KEY='vyaparSaathiDB';
+var orig=localStorage.setItem.bind(localStorage);
+localStorage.setItem=function(k,v){
+ try{var before=null;
+ if(k===KEY){try{before=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){before=null}}
+ orig(k,v);
+ if(k===KEY){try{handle(before,v)}catch(e){}}
+ }catch(e){try{orig(k,v)}catch(e2){}}
+};
+function handle(before,afterStr){
+ var after;try{after=JSON.parse(afterStr)}catch(e){return}
+ var bt=(before&&before.transactions)||[];var at=(after&&after.transactions)||[];
+ if(at.length<=bt.length)return;
+ if(at.length-bt.length>3)return;
+ var bmap={};bt.forEach(function(r){bmap[r.id]=1});
+ var added=[];at.forEach(function(r){if(!bmap[r.id])added.push(r)});
+ added.forEach(function(r){
+  var v=r&&r.value;if(!v||v.kind!=='jama')return;
+  var amt=Number(v.amount);if(!isFinite(amt)||amt<=0)return;
+  speak(Math.round(amt));
+ });
+}
+function speak(amt){
+ try{speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(amt+' रुपये जमा झाले. धन्यवाद');
+ u.lang='mr-IN';
+ var pick=function(){var vs=speechSynthesis.getVoices();var v=vs.filter(function(x){return /^mr/i.test(x.lang)})[0]||vs.filter(function(x){return /^hi/i.test(x.lang)})[0];if(v)u.voice=v};
+ if(speechSynthesis.getVoices().length)pick();else{try{speechSynthesis.addEventListener('voiceschanged',pick,{once:true})}catch(e){}}
+ speechSynthesis.speak(u);}catch(e){}
+}
+})();
 </script></body>
 </html>
